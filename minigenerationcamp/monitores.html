@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121A6B">
+<title>Diario de monitores · Mini Generation Sport Camp</title>
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  body{background:var(--noche);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+  .mon{max-width:640px;margin:0 auto;padding:18px 16px 60px}
+  .mon__head{display:flex;align-items:center;gap:.8rem;color:#fff;margin-bottom:1.2rem}
+  .mon__head img{width:52px;filter:invert(1);mix-blend-mode:screen}
+  .mon__head h1{font:1.9rem/0.95 var(--display);text-transform:uppercase;color:var(--sol);transform:skewX(-8deg)}
+  .mon__head p{margin:.2rem 0 0;font-size:.85rem;color:var(--cielo-2)}
+  .mon .form{box-shadow:8px 8px 0 var(--sol);display:grid;gap:1.3rem}
+  .q{display:grid;gap:.55rem}
+  .q>b{font-weight:700;font-size:1rem}
+  .q>b small{font-weight:400}
+  .pick{display:flex;flex-wrap:wrap;gap:8px}
+  .pick input{position:absolute;opacity:0;pointer-events:none}
+  .pick span{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;padding:.4em 1em;border:2px solid #B7BEEA;border-radius:14px;font-weight:500;font-size:.92rem;cursor:pointer;user-select:none;transition:all .18s var(--spring);line-height:1.15;text-align:center}
+  .pick span small{font-size:.7rem;font-weight:400;opacity:.85;color:inherit}
+  .form .pick label{flex-direction:row}
+  .pick input:checked+span{background:var(--pista);border-color:var(--noche);color:#fff;transform:scale(1.04)}
+  .pick input:focus-visible+span{outline:3px solid var(--naranja);outline-offset:2px}
+  .pick.days span{min-width:64px}
+  .pick.days b{font:1.5rem/1 var(--display)}
+  .roll{border:2px solid var(--cielo);border-radius:14px;overflow:hidden}
+  .roll__head{display:flex;justify-content:space-between;align-items:center;background:var(--cielo);padding:.6rem .9rem;font-size:.88rem}
+  .roll__head b{font:1.4rem/1 var(--display);color:var(--pista)}
+  .roll ul{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto}
+  .form .roll li label{flex-direction:row;}
+  .roll li label{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.7rem .9rem;border-top:1px solid var(--cielo);cursor:pointer;font-size:.92rem}
+  .roll li input{position:absolute;opacity:0}
+  .roll li .st{flex:none;font-size:.75rem;font-weight:700;padding:.3em .7em;border-radius:999px;background:#E3F7EC;color:#0D7A47}
+  .roll li input:checked~.st{background:#FFE3E7;color:#B4142E}
+  .roll li input:checked~.st::after{content:"Falta"}
+  .roll li input:not(:checked)~.st::after{content:"Presente"}
+  .roll li input:checked~.nm{text-decoration:line-through;color:#8A90BF}
+  .roll li input:focus-visible~.nm{outline:2px solid var(--pista)}
+  .roll .alg{display:block;font-size:.72rem;color:var(--naranja);font-weight:700}
+  .roll__empty{padding:.9rem;font-size:.88rem;color:#4A5190}
+  .faces{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .faces input{position:absolute;opacity:0}
+  .faces span{display:grid;justify-items:center;gap:2px;padding:.5rem 0;border:2px solid #B7BEEA;border-radius:14px;cursor:pointer;font-size:.68rem;text-align:center;transition:all .18s var(--spring)}
+  .faces svg{width:34px;height:34px}
+  .faces input:checked+span{border-color:var(--noche);background:var(--sol);transform:translateY(-3px)}
+  .faces input:focus-visible+span{outline:3px solid var(--pista)}
+  .login{max-width:420px;margin:10vh auto 0}
+  .done{text-align:center}
+</style>
+</head>
+<body>
+<div class="mon">
+  <header class="mon__head">
+    <img src="img/active-pulse.png" alt="Active Pulse">
+    <div><h1>Diario de actividad</h1><p>Mini Generation Sport Camp · acceso monitores</p></div>
+  </header>
+
+  <form id="login" class="form login">
+    <label>Contraseña de monitores<input type="password" id="pass" required autocomplete="current-password"></label>
+    <p class="form__error" hidden></p>
+    <button class="btn btn--blue">Entrar</button>
+  </form>
+
+  <form id="diario" class="form" hidden novalidate>
+    <label class="q"><b>Tu nombre</b><input name="monitor" required autocomplete="name" placeholder="Nombre y apellido"></label>
+
+    <div class="q"><b>Jornada</b>
+      <div class="pick days" id="dias"></div>
+    </div>
+
+    <div class="q"><b>Grupo</b>
+      <div class="pick" id="grupos">
+        <label><input type="radio" name="grupo" value="Minis"><span>Minis<small>1.º Prim.</small></span></label>
+        <label><input type="radio" name="grupo" value="Explorers"><span>Explorers<small>2.º y 3.º</small></span></label>
+        <label><input type="radio" name="grupo" value="Adventurers"><span>Adventurers<small>4.º a 6.º</small></span></label>
+        <label><input type="radio" name="grupo" value="Todos los grupos"><span>Todos<small>coordinación</small></span></label>
+      </div>
+    </div>
+
+    <div class="q"><b>Asistencia <small>(toca a quien falte)</small></b>
+      <div class="roll">
+        <div class="roll__head"><span>Asistentes</span><span><b id="nAsis">0</b> / <span id="nTot">0</span></span></div>
+        <ul id="lista"><li class="roll__empty">Elige un grupo para ver la lista.</li></ul>
+      </div>
+      <label class="full" style="margin-top:0">Otras faltas o retrasos <small class="opt">(opcional)</small><input name="faltas_otras"></label>
+    </div>
+
+    <div class="q"><b>¿Cómo ha ido la sesión?</b>
+      <div class="faces" id="faces"></div>
+    </div>
+
+    <div class="q"><b>Actividades realizadas</b>
+      <div class="pick" id="acts"></div>
+      <label class="full" style="margin-top:0">Detalle <small class="opt">(juegos, deportes, observaciones del grupo…)</small><textarea name="actividades_detalle" rows="3"></textarea></label>
+    </div>
+
+    <div class="q"><b>¿Ha habido incidencias?</b>
+      <div class="pick">
+        <label><input type="radio" name="hay_incidencias" value="No" checked><span>No</span></label>
+        <label><input type="radio" name="hay_incidencias" value="Sí"><span>Sí</span></label>
+      </div>
+      <label class="full" id="incBox" hidden style="margin-top:0">Describe la incidencia <small class="opt">(lesión, conducta / avisos, familia, material…)</small><textarea name="incidencias" rows="3"></textarea></label>
+    </div>
+
+    <label class="q"><b>Observaciones para coordinación <small>(opcional)</small></b><textarea name="observaciones" rows="2"></textarea></label>
+
+    <p class="form__error" role="alert" hidden></p>
+    <button class="btn btn--green" type="submit">Guardar diario</button>
+  </form>
+
+  <div id="ok" class="panel panel--ok done" hidden tabindex="-1">
+    <svg class="panel__ball" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#16B26A" stroke="#121A6B" stroke-width="5"/><path d="M28 52l15 15 30-32" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h3>Diario guardado</h3>
+    <p id="okTxt"></p>
+    <button class="btn btn--blue" type="button" id="otro">Registrar otro grupo</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const DEMO = new URLSearchParams(location.search).has("demo") || location.protocol === "file:";
+  let KEY = sessionStorage.getItem("mgsc-mon") || "", GRUPOS = null;
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  const DIAS = [["2026-12-22","lun","Welcome"],["2026-12-23","mar","Sports"],["2026-12-28","lun","Discovery"],["2026-12-29","mar","Inclusion"],["2026-12-30","mié","Final Party"]];
+  const hoy = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
+  $("#dias").innerHTML = DIAS.map(([d, w, t]) => `<label><input type="radio" name="fecha" value="${d}" ${d === hoy ? "checked" : ""}><span><b>${+d.slice(8)}</b><small>${w} · ${t}</small></span></label>`).join("");
+  const ACTS = ["Juegos de presentación", "Deportes tradicionales", "Deportes alternativos", "Deporte inclusivo", "Retos de aventura / gymkhana", "Habilidades motrices", "Juego libre", "Fiesta de clausura"];
+  $("#acts").innerHTML = ACTS.map(a => `<label><input type="checkbox" name="actividades" value="${a}"><span>${a}</span></label>`).join("");
+  const FACES = [["Muy mal","M14 30q6-6 12 0"],["Mal","M14 29q6-3 12 0"],["Normal","M14 27h12"],["Bien","M14 25q6 4 12 0"],["Genial","M13 24q7 8 14 0"]];
+  $("#faces").innerHTML = FACES.map(([l, m], i) => `<label><input type="radio" name="satisfaccion" value="${i + 1}"><span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="${["#E53950","#FF6B2C","#FFE08A","#9BE0B9","#16B26A"][i]}" stroke="#121A6B" stroke-width="3"/><circle cx="14" cy="16" r="2" fill="#121A6B"/><circle cx="26" cy="16" r="2" fill="#121A6B"/><path d="${m}" fill="none" stroke="#121A6B" stroke-width="2.5" stroke-linecap="round"/></svg>${l}</span></label>`).join("");
+  try { $('[name="monitor"]').value = localStorage.getItem("mgsc-monitor") || ""; } catch {}
+
+  async function api(method, body) {
+    if (DEMO) {
+      await new Promise(r => setTimeout(r, 300));
+      return method === "GET" ? { grupos: { Minis: [{ nombre: "Lucía Pérez García", alergias: "Frutos secos" }, { nombre: "Mario López Ruiz", alergias: "" }], Explorers: [{ nombre: "Ana Martínez Sáez", alergias: "" }], Adventurers: [] } } : { ok: true };
+    }
+    const r = await fetch("/api/diario", { method, headers: { "x-monitor-key": KEY, "content-type": "application/json" }, body: body && JSON.stringify(body), cache: "no-store" });
+    const b = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(b.error || "Error " + r.status);
+    return b;
+  }
+  async function enter() {
+    GRUPOS = (await api("GET")).grupos;
+    $("#login").hidden = true; $("#diario").hidden = false;
+  }
+  $("#login").addEventListener("submit", async e => {
+    e.preventDefault(); KEY = $("#pass").value;
+    try { await enter(); sessionStorage.setItem("mgsc-mon", KEY); }
+    catch (x) { const p = $("#login .form__error"); p.textContent = x.message; p.hidden = false; }
+  });
+  if (KEY || DEMO) enter().catch(() => sessionStorage.removeItem("mgsc-mon"));
+
+  const count = () => {
+    const tot = $$("#lista input").length, f = $$("#lista input:checked").length;
+    $("#nTot").textContent = tot; $("#nAsis").textContent = tot - f;
+  };
+  $("#grupos").addEventListener("change", e => {
+    const g = e.target.value;
+    const kids = g === "Todos los grupos" ? Object.values(GRUPOS).flat().sort((a, b) => a.nombre.localeCompare(b.nombre, "es")) : (GRUPOS[g] || []);
+    $("#lista").innerHTML = kids.length
+      ? kids.map(k => `<li><label><input type="checkbox" name="faltas" value="${esc(k.nombre)}"><span class="nm">${esc(k.nombre)}${k.alergias ? `<span class="alg">Alergia: ${esc(k.alergias)}</span>` : ""}</span><span class="st"></span></label></li>`).join("")
+      : `<li class="roll__empty">No hay participantes inscritos en este grupo.</li>`;
+    count();
+  });
+  $("#lista").addEventListener("change", count);
+  $$('[name="hay_incidencias"]').forEach(r => r.addEventListener("change", () => $("#incBox").hidden = $('[name="hay_incidencias"]:checked').value !== "Sí"));
+
+  $("#diario").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, err = $(".form__error", f);
+    const data = {
+      monitor: f.monitor.value.trim(), fecha: $('[name="fecha"]:checked')?.value, grupo: $('[name="grupo"]:checked')?.value,
+      asistentes: +$("#nAsis").textContent, faltas: $$("#lista input:checked").map(i => i.value), faltas_otras: f.faltas_otras.value,
+      satisfaccion: $('[name="satisfaccion"]:checked')?.value, actividades: $$('[name="actividades"]:checked').map(i => i.value),
+      actividades_detalle: f.actividades_detalle.value, hay_incidencias: $('[name="hay_incidencias"]:checked').value,
+      incidencias: f.incidencias.value, observaciones: f.observaciones.value,
+    };
+    const miss = !data.monitor ? "Escribe tu nombre." : !data.fecha ? "Elige la jornada." : !data.grupo ? "Elige el grupo." : !data.satisfaccion ? "Indica cómo ha ido la sesión." : data.hay_incidencias === "Sí" && !data.incidencias.trim() ? "Describe la incidencia." : "";
+    if (miss) { err.textContent = miss; err.hidden = false; return; }
+    const btn = $("button[type=submit]", f); btn.disabled = true;
+    try {
+      await api("POST", data);
+      try { localStorage.setItem("mgsc-monitor", data.monitor); } catch {}
+      $("#okTxt").textContent = `${data.grupo} · ${+data.fecha.slice(8)} de diciembre · ${data.asistentes} asistentes${data.faltas.length ? ` · ${data.faltas.length} faltas` : ""}.`;
+      f.hidden = true; $("#ok").hidden = false; $("#ok").focus(); scrollTo(0, 0);
+    } catch (x) { err.textContent = x.message; err.hidden = false; } finally { btn.disabled = false; }
+  });
+  $("#otro").addEventListener("click", () => {
+    const f = $("#diario"), name = f.monitor.value, day = $('[name="fecha"]:checked')?.value;
+    f.reset(); f.monitor.value = name; if (day) $(`[name="fecha"][value="${day}"]`).checked = true;
+    $("#lista").innerHTML = `<li class="roll__empty">Elige un grupo para ver la lista.</li>`; count(); $("#incBox").hidden = true;
+    $(".form__error", f).hidden = true; $("#ok").hidden = true; f.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
