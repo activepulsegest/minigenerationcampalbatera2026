@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mini Generation Sport Camp · Albatera · Navidad 2026</title>
+<meta name="description" content="Campus multideportivo de Navidad para niños y niñas de 6 a 12 años en Albatera. 22, 23, 28, 29 y 30 de diciembre de 2026, de 9:00 a 13:00 h. Inscripción online, 60 plazas.">
+<meta name="theme-color" content="#FFC72C">
+<meta property="og:title" content="Mini Generation Sport Camp · Albatera">
+<meta property="og:description" content="Pequeños deportistas, grandes aventuras. Campus multideportivo de Navidad · 22, 23, 28, 29 y 30 de diciembre · 9:00–13:00 h.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/active-pulse.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFC72C' stroke='%23121A6B' stroke-width='4'/%3E%3Cpath d='M32 14l9 7-3 11H26l-3-11z' fill='%23121A6B'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anton.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Símbolos SVG reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="b-futbol" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#fff" stroke="#121A6B" stroke-width="5"/>
+      <path d="M50 30l17 12-6 20H39l-6-20z" fill="#121A6B"/>
+      <path d="M50 30V8M67 42l20-8M61 62l13 18M39 62L26 80M33 42l-20-8" stroke="#121A6B" stroke-width="5" fill="none"/>
+      <path d="M38 8l12 0 12 0-12 8zM90 46l-4 14-8-12zM72 88l-14 4 4-12zM28 88l-14-8 12-2zM10 46l4-14 6 12z" fill="#121A6B"/>
+    </symbol>
+    <symbol id="b-basket" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#FF6B2C" stroke="#121A6B" stroke-width="5"/>
+      <path d="M50 4v92M4 50h92M20 18c16 14 16 50 0 64M80 18c-16 14-16 50 0 64" stroke="#121A6B" stroke-width="5" fill="none"/>
+    </symbol>
+    <symbol id="b-tenis" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#D8F24A" stroke="#121A6B" stroke-width="5"/>
+      <path d="M14 22c22 10 22 46 0 56M86 22c-22 10-22 46 0 56" stroke="#fff" stroke-width="6" fill="none"/>
+    </symbol>
+    <symbol id="b-voley" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#fff" stroke="#121A6B" stroke-width="5"/>
+      <path d="M50 4c-6 26 6 46 34 56M50 50c-20 14-44 12-44 12M50 50c20-10 28-34 22-42" stroke="#2430D9" stroke-width="6" fill="none"/>
+      <path d="M50 50c-4 22 8 38 22 42" stroke="#FFC72C" stroke-width="6" fill="none"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#fff"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+    <symbol id="i-whistle" viewBox="0 0 24 24"><path d="M9 8h12v4.5H15a6 6 0 1 1-6-4.5z" fill="currentColor"/><circle cx="9" cy="14" r="2" fill="#fff"/><path d="M2 5l3 2M6 2l1.5 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- Barra de progreso: un balón que rueda por la línea de banda -->
+<div class="track" aria-hidden="true">
+  <div class="track__line"></div>
+  <svg class="track__ball"><use href="#b-futbol"/></svg>
+</div>
+
+<header class="topbar" id="top">
+  <a class="topbar__brand" href="#top" aria-label="Mini Generation Sport Camp, inicio">
+    <img src="img/active-pulse.png" alt="Active Pulse Gestión Deportiva" width="52" height="47">
+    <span>Mini Generation<br><small>Sport Camp</small></span>
+  </a>
+  <button class="topbar__toggle" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr-only">Menú</span></button>
+  <nav id="menu" class="topbar__nav">
+    <a href="#campus">El campus</a>
+    <a href="#jornadas">Jornadas</a>
+    <a href="#lugar">Punto de encuentro</a>
+    <a href="#normas">Normas</a>
+    <a href="#encuesta">Encuesta</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#inscripcion" class="btn btn--blue btn--sm">Inscribir</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__copy">
+    <p class="hero__kicker">Campus multideportivo de Navidad · Albatera</p>
+    <h1 class="hero__title">
+      <span class="l1">Mini</span>
+      <span class="l2">Generation</span>
+      <span class="l3">Sport Camp</span>
+    </h1>
+    <p class="hero__tag">Pequeños deportistas, grandes aventuras.</p>
+    <ul class="hero__dates" aria-label="Días del campus">
+      <li><b>22</b>lun</li><li><b>23</b>mar</li><li><b>28</b>lun</li><li><b>29</b>mar</li><li><b>30</b>mié</li>
+      <li class="m">dic<br>2026</li>
+    </ul>
+    <p class="hero__plazas" aria-live="polite"><span class="dot"></span><b data-libres>60</b> plazas disponibles de <span data-total>60</span></p>
+    <div class="hero__cta">
+      <a href="#inscripcion" class="btn btn--blue">Inscribir a mi hijo o hija</a>
+      <a href="#campus" class="btn btn--ghost">Ver el campus</a>
+    </div>
+  </div>
+  <div class="hero__court" aria-hidden="true">
+    <svg class="court" viewBox="0 0 400 480">
+      <rect x="20" y="20" width="360" height="440" rx="18" fill="#2430D9"/>
+      <g fill="none" stroke="#fff" stroke-width="4" opacity=".85">
+        <rect x="44" y="44" width="312" height="392" rx="4"/>
+        <path d="M44 240h312"/><circle cx="200" cy="240" r="52"/>
+        <path d="M130 44v40a70 70 0 0 0 140 0V44M130 436v-40a70 70 0 0 1 140 0v40"/>
+      </g>
+    </svg>
+    <div class="drop d1"><svg><use href="#b-basket"/></svg></div>
+    <div class="drop d2"><svg><use href="#b-futbol"/></svg></div>
+    <div class="drop d3"><svg><use href="#b-tenis"/></svg></div>
+    <div class="drop d4"><svg><use href="#b-voley"/></svg></div>
+  </div>
+</section>
+
+<!-- MARCADOR -->
+<section class="scoreboard" aria-label="Datos clave">
+  <div class="scoreboard__clock" id="countdown" aria-live="off">
+    <p class="sb-label">Faltan para el pitido inicial</p>
+    <div class="sb-digits">
+      <span><b data-cd="d">--</b><i>días</i></span><em>:</em>
+      <span><b data-cd="h">--</b><i>horas</i></span><em>:</em>
+      <span><b data-cd="m">--</b><i>min</i></span>
+    </div>
+  </div>
+  <dl class="scoreboard__facts">
+    <div><dt>Horario</dt><dd>9:00 – 13:00 h</dd></div>
+    <div><dt>Edades</dt><dd>6 a 12 años</dd></div>
+    <div><dt>Jornadas</dt><dd>5 días</dd></div>
+    <div><dt>Plazas</dt><dd><span data-libres>60</span> libres</dd></div>
+  </dl>
+</section>
+
+<!-- EL CAMPUS -->
+<section class="campus section" id="campus">
+  <div class="wrap campus__grid">
+    <div>
+      <h2 class="h2">Cinco mañanas para jugar sin parar</h2>
+      <p class="lead">Un campus de Navidad para niños y niñas de 6 a 12 años: una experiencia activa y divertida que mezcla deporte, amistad, cooperación y el descubrimiento de nuevas habilidades.</p>
+      <p>Trabajamos con una metodología lúdica y participativa, por estaciones y rotaciones adaptadas a cada edad. Aquí lo importante no es ganar: es participar, respetar y cooperar.</p>
+      <ul class="values">
+        <li style="--c:var(--sol)">Deporte</li>
+        <li style="--c:var(--cesped)">Amistad</li>
+        <li style="--c:var(--naranja)">Cooperación</li>
+        <li style="--c:var(--cielo-2)">Valores</li>
+      </ul>
+    </div>
+    <figure class="campus__art" aria-hidden="true">
+      <svg viewBox="0 0 420 360">
+        <defs><clipPath id="clipField"><path d="M20 70 L400 30 L400 330 L20 340 Z"/></clipPath></defs>
+        <path d="M20 70 L400 30 L400 330 L20 340 Z" fill="#16B26A"/>
+        <g clip-path="url(#clipField)">
+          <g fill="#13A061"><rect x="20" y="0" width="48" height="360"/><rect x="116" y="0" width="48" height="360"/><rect x="212" y="0" width="48" height="360"/><rect x="308" y="0" width="48" height="360"/></g>
+          <g fill="none" stroke="#fff" stroke-width="4" opacity=".9"><path d="M210 30v320"/><circle cx="210" cy="190" r="50"/><path d="M20 120h70v140H20M400 110h-70v150h70"/></g>
+        </g>
+        <!-- portería -->
+        <g transform="translate(330 120)"><rect width="60" height="120" fill="none" stroke="#fff" stroke-width="6"/><path d="M8 0v120M20 0v120M32 0v120M44 0v120M0 20h60M0 40h60M0 60h60M0 80h60M0 100h60" stroke="#fff" stroke-width="1.5" opacity=".6"/></g>
+        <!-- conos -->
+        <g fill="#FF6B2C"><path d="M70 300l12-34 12 34z"/><path d="M130 290l12-34 12 34z"/><path d="M190 300l12-34 12 34z"/><path d="M250 290l12-34 12 34z"/></g>
+        <g fill="#fff"><rect x="68" y="296" width="28" height="5" rx="2"/><rect x="128" y="286" width="28" height="5" rx="2"/><rect x="188" y="296" width="28" height="5" rx="2"/><rect x="248" y="286" width="28" height="5" rx="2"/></g>
+        <use href="#b-futbol" x="270" y="160" width="46" height="46"/>
+        <!-- silbato -->
+        <g transform="translate(40 18) rotate(-12)"><rect width="110" height="44" rx="22" fill="#FFC72C" stroke="#121A6B" stroke-width="5"/><text x="55" y="31" text-anchor="middle" font-family="Anton" font-size="22" fill="#121A6B">¡A JUGAR!</text></g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- GRUPOS -->
+<section class="groups section section--blue" id="grupos">
+  <div class="wrap">
+    <h2 class="h2 h2--light">Cada edad, su aventura</h2>
+    <p class="lead lead--light">Grupos por edades para que todos jueguen a su ritmo. Los grupos se ajustan según las inscripciones.</p>
+    <div class="groups__row">
+      <article class="team" style="--team:var(--cesped)">
+        <div class="team__shirt"><svg viewBox="0 0 120 110"><path d="M38 6h44l30 18-12 26-14-7v61H34V43l-14 7L8 24z" fill="var(--team)" stroke="#121A6B" stroke-width="5" stroke-linejoin="round"/><text x="60" y="80" text-anchor="middle" font-family="Anton" font-size="40" fill="#fff">1</text></svg></div>
+        <h3>Minis</h3>
+        <p class="team__age">1.º de Primaria</p>
+        <p>Primeros pasos en el deporte, entre juegos y muchas risas.</p>
+      </article>
+      <article class="team" style="--team:var(--pista-2)">
+        <div class="team__shirt"><svg viewBox="0 0 120 110"><path d="M38 6h44l30 18-12 26-14-7v61H34V43l-14 7L8 24z" fill="var(--team)" stroke="#121A6B" stroke-width="5" stroke-linejoin="round"/><text x="60" y="80" text-anchor="middle" font-family="Anton" font-size="40" fill="#fff">2</text></svg></div>
+        <h3>Explorers</h3>
+        <p class="team__age">2.º y 3.º de Primaria</p>
+        <p>A explorar deportes nuevos y descubrir de qué son capaces.</p>
+      </article>
+      <article class="team" style="--team:var(--naranja)">
+        <div class="team__shirt"><svg viewBox="0 0 120 110"><path d="M38 6h44l30 18-12 26-14-7v61H34V43l-14 7L8 24z" fill="var(--team)" stroke="#121A6B" stroke-width="5" stroke-linejoin="round"/><text x="60" y="80" text-anchor="middle" font-family="Anton" font-size="40" fill="#fff">3</text></svg></div>
+        <h3>Adventurers</h3>
+        <p class="team__age">4.º, 5.º y 6.º de Primaria</p>
+        <p>Retos de equipo para los más aventureros del campus.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVIDADES -->
+<section class="blocks section" id="actividades">
+  <div class="wrap">
+    <h2 class="h2">Qué vamos a hacer</h2>
+    <p class="lead">Cuatro tipos de actividades que se van combinando cada mañana.</p>
+    <div class="blocks__list">
+      <article class="block">
+        <div class="block__icons"><svg><use href="#b-futbol"/></svg><svg><use href="#b-basket"/></svg><svg><use href="#b-voley"/></svg></div>
+        <div><h3>Deportes tradicionales</h3><p>Fútbol, baloncesto, voleibol, atletismo, deportes de raqueta y juegos predeportivos.</p></div>
+      </article>
+      <article class="block">
+        <div class="block__icons"><svg viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="26" ry="10" fill="#FF6B2C" stroke="#121A6B" stroke-width="4"/><ellipse cx="30" cy="28" rx="12" ry="4" fill="none" stroke="#fff" stroke-width="3"/></svg><svg viewBox="0 0 60 60"><path d="M10 50L44 12" stroke="#121A6B" stroke-width="6" stroke-linecap="round"/><path d="M40 10l10 6-8 10z" fill="#16B26A" stroke="#121A6B" stroke-width="3"/><circle cx="16" cy="40" r="7" fill="#FFC72C" stroke="#121A6B" stroke-width="3"/></svg></div>
+        <div><h3>Deportes alternativos</h3><p>Ultimate, colpbol, floorball y juegos de puntería.</p></div>
+      </article>
+      <article class="block">
+        <div class="block__icons"><svg viewBox="0 0 60 60"><circle cx="22" cy="34" r="12" fill="#FF6B2C" stroke="#121A6B" stroke-width="4"/><circle cx="42" cy="24" r="8" fill="#fff" stroke="#121A6B" stroke-width="4"/><circle cx="44" cy="44" r="8" fill="#2430D9" stroke="#121A6B" stroke-width="4"/></svg><svg viewBox="0 0 60 60"><path d="M30 52S8 38 8 22a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 16-22 30-22 30z" fill="#16B26A" stroke="#121A6B" stroke-width="4"/></svg></div>
+        <div><h3>Deporte inclusivo</h3><p>Gymkhanas de deporte adaptado: boccia, voleibol sentado, circuitos accesibles y retos cooperativos.</p></div>
+      </article>
+      <article class="block">
+        <div class="block__icons"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="#fff" stroke="#121A6B" stroke-width="4"/><path d="M30 12l6 18-6 18-6-18z" fill="#FF6B2C" stroke="#121A6B" stroke-width="2"/><path d="M30 30l6-18" fill="none"/><circle cx="30" cy="30" r="3" fill="#121A6B"/></svg><svg viewBox="0 0 60 60"><path d="M12 8v46" stroke="#121A6B" stroke-width="5" stroke-linecap="round"/><path d="M14 10h32l-8 10 8 10H14z" fill="#FFC72C" stroke="#121A6B" stroke-width="4" stroke-linejoin="round"/></svg></div>
+        <div><h3>Retos de aventura</h3><p>Circuitos motrices, orientación, gymkhanas y desafíos de trabajo en equipo.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- JORNADAS -->
+<section class="days section section--sun" id="jornadas">
+  <div class="wrap">
+    <h2 class="h2">Cada jornada, una misión</h2>
+    <p class="lead">Cinco días, cinco temáticas. Cada mañana combina actividades distintas con una protagonista.</p>
+    <ol class="days__track">
+      <li class="day" style="--c:var(--cesped)"><time datetime="2026-12-22"><b>22</b>dic · lunes</time><h3>Welcome Day</h3><p>Bienvenida, juegos de presentación y primeros retos.</p></li>
+      <li class="day" style="--c:var(--pista-2)"><time datetime="2026-12-23"><b>23</b>dic · martes</time><h3>Sports Day</h3><p>Deportes tradicionales y habilidades motrices.</p></li>
+      <li class="day" style="--c:var(--naranja)"><time datetime="2026-12-28"><b>28</b>dic · lunes</time><h3>Discovery Day</h3><p>Descubrimos deportes alternativos.</p></li>
+      <li class="day" style="--c:#8B3FD9"><time datetime="2026-12-29"><b>29</b>dic · martes</time><h3>Inclusion Day</h3><p>Gymkhanas de deporte adaptado y cooperación.</p></li>
+      <li class="day day--final" style="--c:var(--noche)"><time datetime="2026-12-30"><b>30</b>dic · miércoles</time><h3>Big Final Party</h3><p>Gran gymkhana, fiesta de clausura, almuerzo final, diplomas y un detalle para cada participante.</p></li>
+    </ol>
+    <ul class="days__care">
+      <li><svg><use href="#i-check"/></svg>Pausas de hidratación y descanso</li>
+      <li><svg><use href="#i-check"/></svg>Control de asistencia diario</li>
+      <li><svg><use href="#i-check"/></svg>Entrega y recogida controlada de menores</li>
+      <li><svg><use href="#i-check"/></svg>Material deportivo incluido</li>
+    </ul>
+  </div>
+</section>
+
+<!-- LUGAR -->
+<section class="place section" id="lugar">
+  <div class="wrap place__grid">
+    <div class="place__info">
+      <h2 class="h2">Punto de encuentro</h2>
+      <p class="lead">La entrada y la salida de cada jornada son en el <strong>Pabellón Municipal “Santiago Sanz”</strong> de Albatera. Las actividades se desarrollan en las instalaciones deportivas municipales.</p>
+      <dl class="place__times">
+        <div><dt>Entrada</dt><dd>9:00 h</dd></div>
+        <div><dt>Recogida</dt><dd>13:00 h</dd></div>
+      </dl>
+      <a class="btn btn--blue" href="https://share.google/KOKQvDoz1runjKNw3" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg>Cómo llegar en Google Maps</a>
+    </div>
+    <div class="place__visual">
+      <figure class="place__photo">
+        <img src="img/pabellon.jpg" alt="Pabellón Municipal Santiago Sanz de Albatera" loading="lazy" onerror="this.parentNode.classList.add('is-illustration');this.remove()">
+        <svg class="place__illu" viewBox="0 0 520 320" aria-label="Ilustración del Pabellón Municipal Santiago Sanz">
+          <rect width="520" height="320" fill="#BFE3FF"/>
+          <circle cx="440" cy="66" r="34" fill="#FFC72C"/>
+          <g fill="#fff" opacity=".9"><ellipse cx="110" cy="60" rx="46" ry="14"/><ellipse cx="150" cy="50" rx="30" ry="14"/><ellipse cx="330" cy="90" rx="36" ry="10"/></g>
+          <path d="M60 150 Q260 70 460 150 V250 H60z" fill="#2430D9"/>
+          <path d="M60 150 Q260 70 460 150" fill="none" stroke="#121A6B" stroke-width="8"/>
+          <rect x="60" y="180" width="400" height="70" fill="#E9ECFF"/>
+          <g fill="#2430D9" opacity=".35"><rect x="80" y="192" width="44" height="22"/><rect x="134" y="192" width="44" height="22"/><rect x="342" y="192" width="44" height="22"/><rect x="396" y="192" width="44" height="22"/></g>
+          <rect x="216" y="190" width="88" height="60" fill="#121A6B"/>
+          <path d="M216 190h88v8h-88z" fill="#FFC72C"/>
+          <text x="260" y="168" text-anchor="middle" font-family="Anton" font-size="22" fill="#fff" letter-spacing="1">PABELLÓN SANTIAGO SANZ</text>
+          <rect y="250" width="520" height="70" fill="#16B26A"/>
+          <path d="M0 262h520" stroke="#13A061" stroke-width="6"/>
+          <g><path d="M30 250V120" stroke="#121A6B" stroke-width="4"/><path d="M32 122h40l-8 12 8 12H32z" fill="#FF6B2C"/></g>
+          <g><path d="M490 250V120" stroke="#121A6B" stroke-width="4"/><path d="M488 122h-40l8 12-8 12h40z" fill="#FFC72C"/></g>
+          <g fill="#0F8A52"><circle cx="20" cy="236" r="22"/><circle cx="500" cy="236" r="22"/></g>
+        </svg>
+        <figcaption>Pabellón Municipal “Santiago Sanz” · Albatera</figcaption>
+      </figure>
+      <div class="place__map">
+        <iframe title="Mapa del Pabellón Municipal Santiago Sanz, Albatera" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Pabell%C3%B3n%20Municipal%20Santiago%20Sanz%2C%20Albatera&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NORMAS -->
+<section class="rules section section--navy" id="normas">
+  <div class="wrap">
+    <h2 class="h2 h2--light">Las reglas del juego</h2>
+    <p class="lead lead--light">Para que el campus sea seguro y divertido para todos, os pedimos a las familias y a los participantes que tengáis en cuenta estas normas.</p>
+
+    <div class="rules__hero">
+      <div class="rule rule--big">
+        <svg class="ico"><use href="#i-whistle"/></svg>
+        <h3>Puntualidad en la llegada y en la recogida</h3>
+        <p>La actividad empieza a las 9:00 h y termina a las 13:00 h en el Pabellón “Santiago Sanz”. Os recomendamos llegar unos minutos antes para que nadie se pierda el inicio, y estar a la hora en la recogida: los monitores se quedan con los niños y niñas hasta que llega su familia.</p>
+      </div>
+      <div class="cards3" aria-label="Sistema de tres avisos">
+        <h3 class="cards3__title">Comportamiento: sistema de tres avisos</h3>
+        <ol>
+          <li class="card card--y"><span>1</span><p><b>Primer aviso.</b> Llamada de atención.</p></li>
+          <li class="card card--o"><span>2</span><p><b>Segundo aviso.</b> Pausa en la actividad durante el tiempo que el monitor o monitora considere oportuno.</p></li>
+          <li class="card card--r"><span>3</span><p><b>Tercer aviso.</b> Se hablará con el padre, la madre o el tutor legal.</p></li>
+        </ol>
+      </div>
+    </div>
+
+    <ul class="rules__grid">
+      <li class="rule"><h3>Ropa y calzado deportivo</h3><p>Cómodos y adecuados para moverse. En diciembre, mejor traer también una sudadera o chaqueta.</p></li>
+      <li class="rule"><h3>Mochila con agua y almuerzo</h3><p>Una botella de agua y el almuerzo, preferiblemente saludable: fruta, bocadillo, lácteos… Os recomendamos marcar la botella y la ropa con su nombre.</p></li>
+      <li class="rule"><h3>Respeto ante todo</h3><p>Respeto por el material, la instalación, la actividad, los compañeros y compañeras y el equipo de monitores.</p></li>
+      <li class="rule"><h3>Si se encuentra mal, mejor en casa</h3><p>Si el niño o la niña está enfermo o no se encuentra bien, no se recomienda que asista, para proteger al resto del grupo.</p></li>
+      <li class="rule"><h3>Recogida solo por personas autorizadas</h3><p>Solo entregaremos al menor a su padre, madre o tutor, o a las personas autorizadas en la inscripción, que deberán identificarse si se les solicita.</p></li>
+      <li class="rule"><h3>Avisad de ausencias y retrasos</h3><p>Si un día no va a venir o vais a llegar tarde, escribidnos a activepulsegest@gmail.com.</p></li>
+      <li class="rule"><h3>Mejor sin objetos de valor</h3><p>Ni móviles, ni consolas, ni joyas. La organización no se hace responsable de pérdidas o roturas de objetos personales.</p></li>
+      <li class="rule"><h3>Alergias y salud, siempre comunicadas</h3><p>Indicad en la inscripción alergias, intolerancias, medicación o cualquier necesidad. Para cuidar a los compañeros con alergias, os pedimos evitar almuerzos con frutos secos.</p></li>
+    </ul>
+
+    <aside class="disclaimer">
+      <h3>Exención de responsabilidad</h3>
+      <p>ActivePulse Gestión Deportiva organiza el campus con la máxima atención a la seguridad de los participantes. La empresa queda exenta de responsabilidad ante cualquier circunstancia derivada de información de salud, alergias, necesidades o condiciones del menor que no se haya comunicado en la inscripción, así como de las situaciones originadas por el incumplimiento de estas normas o de las indicaciones del equipo de monitores.</p>
+      <p>El campus contempla atención grupal. Si vuestro hijo o hija necesita apoyo individualizado, contactad con nosotros antes de inscribirle para valorar juntos los recursos que permitan una participación segura e inclusiva.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- INSCRIPCIÓN -->
+<section class="signup section" id="inscripcion">
+  <div class="wrap">
+    <div class="signup__head">
+      <div>
+        <h2 class="h2">Inscripción</h2>
+        <p class="lead">Rellena el formulario en cuatro pasos. Las plazas se asignan por orden de inscripción.</p>
+      </div>
+      <div class="meter" aria-live="polite">
+        <div class="meter__nums"><b data-libres>60</b><span>plazas libres de <span data-total>60</span></span></div>
+        <div class="meter__bar"><i data-bar style="width:0%"></i></div>
+      </div>
+    </div>
+
+    <div class="signup__stage">
+      <form id="form-inscripcion" class="form" novalidate>
+        <ol class="steps" aria-label="Pasos de la inscripción">
+          <li class="is-active"><span>1</span>Participante</li>
+          <li><span>2</span>Salud</li>
+          <li><span>3</span>Familia</li>
+          <li><span>4</span>Autorizaciones</li>
+        </ol>
+
+        <div class="form__viewport">
+        <!-- Paso 1 -->
+        <fieldset class="step is-active" data-step="1">
+          <legend>Datos del participante</legend>
+          <div class="grid2">
+            <label>Nombre<input name="nino_nombre" required autocomplete="off"></label>
+            <label>Apellidos<input name="nino_apellidos" required autocomplete="off"></label>
+            <label>Fecha de nacimiento<input type="date" name="nino_nacimiento" required min="2013-12-23" max="2020-12-22"><small>De 6 años cumplidos a 12 años.</small></label>
+            <label>Curso escolar 2026/27
+              <select name="nino_curso" required>
+                <option value="">Selecciona…</option>
+                <option>1.º de Primaria</option><option>2.º de Primaria</option><option>3.º de Primaria</option>
+                <option>4.º de Primaria</option><option>5.º de Primaria</option><option>6.º de Primaria</option><option>1.º de ESO</option>
+              </select>
+            </label>
+            <label>Sexo
+              <select name="nino_sexo"><option value="">Prefiero no indicarlo</option><option>Niña</option><option>Niño</option></select>
+            </label>
+            <label>Centro escolar <span class="opt">(opcional)</span><input name="nino_colegio"></label>
+          </div>
+          <label class="full">¿Quiere ir en el mismo grupo que algún amigo o amiga? <span class="opt">(opcional, lo intentaremos si las edades lo permiten)</span><input name="nino_amigos"></label>
+        </fieldset>
+
+        <!-- Paso 2 -->
+        <fieldset class="step" data-step="2">
+          <legend>Salud y alérgenos</legend>
+          <p class="hint">Esta información solo la verá el equipo del campus y sirve para cuidar de tu hijo o hija, también en el almuerzo de la fiesta final.</p>
+          <p class="group-label">Alergias o intolerancias alimentarias</p>
+          <div class="chips" role="group" aria-label="Alérgenos">
+            <label><input type="checkbox" name="alergenos" value="Ninguna" data-none><span>Ninguna</span></label>
+            <label><input type="checkbox" name="alergenos" value="Gluten"><span>Gluten</span></label>
+            <label><input type="checkbox" name="alergenos" value="Lácteos / lactosa"><span>Lácteos / lactosa</span></label>
+            <label><input type="checkbox" name="alergenos" value="Huevo"><span>Huevo</span></label>
+            <label><input type="checkbox" name="alergenos" value="Frutos secos"><span>Frutos secos</span></label>
+            <label><input type="checkbox" name="alergenos" value="Cacahuete"><span>Cacahuete</span></label>
+            <label><input type="checkbox" name="alergenos" value="Soja"><span>Soja</span></label>
+            <label><input type="checkbox" name="alergenos" value="Pescado"><span>Pescado</span></label>
+            <label><input type="checkbox" name="alergenos" value="Crustáceos"><span>Crustáceos</span></label>
+            <label><input type="checkbox" name="alergenos" value="Moluscos"><span>Moluscos</span></label>
+            <label><input type="checkbox" name="alergenos" value="Sésamo"><span>Sésamo</span></label>
+            <label><input type="checkbox" name="alergenos" value="Mostaza"><span>Mostaza</span></label>
+            <label><input type="checkbox" name="alergenos" value="Apio"><span>Apio</span></label>
+            <label><input type="checkbox" name="alergenos" value="Altramuces"><span>Altramuces</span></label>
+            <label><input type="checkbox" name="alergenos" value="Sulfitos"><span>Sulfitos</span></label>
+          </div>
+          <div class="grid2">
+            <label>Otras alergias (medicamentos, picaduras, látex…)<input name="otras_alergias"></label>
+            <label>Medicación habitual o de emergencia<input name="medicacion" placeholder="Nombre, dosis y cuándo"></label>
+          </div>
+          <label class="full">Enfermedades, lesiones o condiciones a tener en cuenta<textarea name="salud_info" rows="2"></textarea></label>
+          <label class="full">Información relevante que deba saber la organización <span class="opt">(necesidades de apoyo, aspectos emocionales o de conducta, miedos, etc.)</span><textarea name="info_relevante" rows="3"></textarea></label>
+        </fieldset>
+
+        <!-- Paso 3 -->
+        <fieldset class="step" data-step="3">
+          <legend>Padre, madre o tutor legal</legend>
+          <div class="grid2">
+            <label>Nombre<input name="tutor_nombre" required autocomplete="given-name"></label>
+            <label>Apellidos<input name="tutor_apellidos" required autocomplete="family-name"></label>
+            <label>DNI / NIE<input name="tutor_dni" required autocomplete="off" pattern="[0-9XYZxyz][0-9]{7}[A-Za-z]"></label>
+            <label>Relación con el menor
+              <select name="tutor_relacion" required><option value="">Selecciona…</option><option>Madre</option><option>Padre</option><option>Tutor/a legal</option></select>
+            </label>
+            <label>Teléfono móvil<input type="tel" name="tutor_telefono" required autocomplete="tel" inputmode="tel"></label>
+            <label>Correo electrónico<input type="email" name="tutor_email" required autocomplete="email"></label>
+            <label>Dirección <span class="opt">(opcional)</span><input name="tutor_direccion" autocomplete="street-address"></label>
+            <label>Localidad<input name="tutor_localidad" autocomplete="address-level2" value=""></label>
+          </div>
+          <p class="group-label">Contacto de emergencia (otra persona)</p>
+          <div class="grid2">
+            <label>Nombre y apellidos<input name="emergencia_nombre" required></label>
+            <label>Teléfono<input type="tel" name="emergencia_telefono" required inputmode="tel"></label>
+          </div>
+          <label class="full">Otras personas autorizadas para recoger al menor <span class="opt">(nombre, apellidos y DNI)</span><textarea name="autorizados_recogida" rows="2"></textarea></label>
+        </fieldset>
+
+        <!-- Paso 4 -->
+        <fieldset class="step" data-step="4">
+          <legend>Autorizaciones</legend>
+
+          <div class="consent">
+            <p class="group-label">Uso de imagen</p>
+            <p class="hint">Durante el campus se pueden tomar fotos y vídeos de las actividades para su difusión. Elige qué permites:</p>
+            <div class="yesno">
+              <span>A <b>ActivePulse Gestión Deportiva</b> (web, redes sociales y material informativo)</span>
+              <label><input type="radio" name="imagen_activepulse" value="Sí" required><span>Sí autorizo</span></label>
+              <label><input type="radio" name="imagen_activepulse" value="No"><span>No autorizo</span></label>
+            </div>
+            <div class="yesno">
+              <span>Al <b>Ayuntamiento de Albatera</b> (web, redes sociales y difusión municipal)</span>
+              <label><input type="radio" name="imagen_ayuntamiento" value="Sí" required><span>Sí autorizo</span></label>
+              <label><input type="radio" name="imagen_ayuntamiento" value="No"><span>No autorizo</span></label>
+            </div>
+          </div>
+
+          <label class="check"><input type="checkbox" name="acepta_salud" required><span>Declaro que los datos de salud, alergias e información relevante indicados son veraces y completos, y que el menor puede realizar actividad física con normalidad.</span></label>
+          <label class="check"><input type="checkbox" name="acepta_normas" required><span>He leído y acepto las <a href="#normas">normas del campus</a>, incluido el sistema de tres avisos.</span></label>
+          <label class="check"><input type="checkbox" name="acepta_responsabilidad" required><span>Acepto la <button type="button" class="linklike" data-modal="m-responsabilidad">exención de responsabilidad</button>: ActivePulse Gestión Deportiva no responde de circunstancias que no se hayan comunicado en esta inscripción.</span></label>
+          <label class="check"><input type="checkbox" name="acepta_privacidad" required><span>He leído la <button type="button" class="linklike" data-modal="m-privacidad">información sobre protección de datos</button> y consiento el tratamiento de los datos del menor, incluidos los de salud, para gestionar su participación.</span></label>
+          <label class="hp" aria-hidden="true">No rellenar<input name="website" tabindex="-1" autocomplete="off"></label>
+        </fieldset>
+        </div>
+
+        <p class="form__error" role="alert" hidden></p>
+        <div class="form__nav">
+          <button type="button" class="btn btn--ghost" data-prev hidden>Atrás</button>
+          <button type="button" class="btn btn--blue" data-next>Siguiente</button>
+          <button type="submit" class="btn btn--green" data-submit hidden>Confirmar inscripción</button>
+        </div>
+      </form>
+
+      <!-- Inscripción completada -->
+      <div class="panel panel--ok" id="ok-inscripcion" hidden tabindex="-1">
+        <svg class="panel__ball"><use href="#b-futbol"/></svg>
+        <h3>¡Inscripción realizada correctamente!</h3>
+        <p>Hemos recibido la inscripción y <span data-ok-nombre>tu hijo o hija</span> ya tiene su plaza en el Mini Generation Sport Camp. Nos vemos el <b>lunes 22 de diciembre a las 9:00 h</b> en el Pabellón “Santiago Sanz”.</p>
+        <p class="small">Guarda esta página o haz una captura. Si necesitas cambiar algún dato, escríbenos a <a href="mailto:activepulsegest@gmail.com">activepulsegest@gmail.com</a>.</p>
+        <button class="btn btn--ghost" type="button" data-otra>Inscribir a otro hermano o hermana</button>
+      </div>
+
+      <!-- Plazas completas -->
+      <div class="panel panel--full" id="full-inscripcion" hidden>
+        <div class="panel__hearts" aria-hidden="true"><svg><use href="#b-basket"/></svg><svg><use href="#b-futbol"/></svg><svg><use href="#b-tenis"/></svg></div>
+        <h3>¡Gracias de corazón, familias!</h3>
+        <p>Las 60 plazas del Mini Generation Sport Camp ya están ocupadas. No esperábamos una acogida tan bonita y nos hace muchísima ilusión que tantos peques quieran pasar la Navidad haciendo deporte con nosotros.</p>
+        <p>Sentimos de verdad no poder contar con todos esta vez. Si quieres que te avisemos si se libera alguna plaza o para próximas actividades, escríbenos a <a href="mailto:activepulsegest@gmail.com?subject=Lista%20de%20espera%20Mini%20Generation%20Sport%20Camp">activepulsegest@gmail.com</a>.</p>
+        <p class="panel__sign">Con cariño, el equipo de Active Pulse</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENCUESTA -->
+<section class="survey section section--blue" id="encuesta">
+  <div class="wrap survey__grid">
+    <div>
+      <h2 class="h2 h2--light">Encuesta de satisfacción</h2>
+      <p class="lead lead--light">Vuestra opinión nos ayuda a mejorar. Es anónima y se tarda un minuto.</p>
+    </div>
+    <div class="survey__stage">
+      <div class="panel panel--locked" id="survey-locked">
+        <svg class="panel__lock" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="20" width="32" height="24" rx="5" fill="#FFC72C" stroke="#121A6B" stroke-width="4"/><path d="M15 20v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#121A6B" stroke-width="4"/><circle cx="24" cy="31" r="3.5" fill="#121A6B"/></svg>
+        <h3>Se abrirá al terminar el campus</h3>
+        <p>La encuesta estará disponible desde el <b>30 de diciembre a las 13:00 h</b>, al acabar la Big Final Party.</p>
+      </div>
+
+      <form id="form-encuesta" class="form form--survey" hidden novalidate>
+        <div class="rate" data-name="general"><p>Valoración general del campus</p></div>
+        <div class="rate" data-name="monitores"><p>Monitores y monitoras</p></div>
+        <div class="rate" data-name="actividades"><p>Actividades</p></div>
+        <div class="rate" data-name="organizacion"><p>Organización, horarios y comunicación</p></div>
+        <div class="rate" data-name="instalaciones"><p>Instalaciones</p></div>
+        <div class="grid2">
+          <label>¿Repetiríais en otro campus?
+            <select name="repetiria"><option value="">Selecciona…</option><option>Sí</option><option>Quizás</option><option>No</option></select>
+          </label>
+          <label>Su jornada favorita
+            <select name="dia_favorito"><option value="">Selecciona…</option><option>Welcome Day</option><option>Sports Day</option><option>Discovery Day</option><option>Inclusion Day</option><option>Big Final Party</option></select>
+          </label>
+        </div>
+        <label class="full">Lo que más le ha gustado<textarea name="lo_mejor" rows="2"></textarea></label>
+        <label class="full">¿Qué podríamos mejorar?<textarea name="mejorar" rows="2"></textarea></label>
+        <label class="hp" aria-hidden="true">No rellenar<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="form__error" role="alert" hidden></p>
+        <button class="btn btn--sun" type="submit">Enviar valoración</button>
+      </form>
+
+      <div class="panel panel--ok" id="survey-ok" hidden tabindex="-1">
+        <svg class="panel__ball"><use href="#b-voley"/></svg>
+        <h3>¡Gracias por vuestra valoración!</h3>
+        <p>Ha sido un placer compartir estas mañanas con vuestros peques. ¡Hasta la próxima aventura!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact section" id="contacto">
+  <div class="wrap contact__grid">
+    <div>
+      <h2 class="h2">¿Tienes dudas?</h2>
+      <p class="lead">Escríbenos para cualquier consulta sobre el campus y te responderemos lo antes posible.</p>
+      <a class="mailcard" href="mailto:activepulsegest@gmail.com?subject=Consulta%20Mini%20Generation%20Sport%20Camp">
+        <svg class="ico"><use href="#i-mail"/></svg>
+        <span>activepulsegest@gmail.com</span>
+      </a>
+    </div>
+    <form id="form-contacto" class="form form--contact" novalidate>
+      <div class="grid2">
+        <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+        <label>Asunto
+          <select name="asunto"><option>Información general</option><option>Inscripción</option><option>Salud y alergias</option><option>Necesidades de apoyo</option><option>Otra consulta</option></select>
+        </label>
+      </div>
+      <label class="full">Tu consulta<textarea name="mensaje" rows="4" required></textarea></label>
+      <p class="hint">Al pulsar el botón se abrirá tu aplicación de correo con el mensaje preparado.</p>
+      <button class="btn btn--blue" type="submit"><svg class="ico"><use href="#i-mail"/></svg>Escribir correo</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <img src="img/active-pulse-white.png" alt="Active Pulse Gestión Deportiva" class="footer__ap" width="120" height="108" loading="lazy">
+      <p class="footer__cta">¿Listos para la aventura?</p>
+    </div>
+    <div class="logos">
+      <p>Organizan y colaboran</p>
+      <ul>
+        <li><img src="img/ayto-albatera.png" alt="Ayuntamiento de Albatera" loading="lazy"></li>
+        <li><img src="img/active-pulse.png" alt="Active Pulse Gestión Deportiva" loading="lazy" class="logo-ap"></li>
+        <li><img src="img/corresponsables.png" alt="Corresponsables" loading="lazy"></li>
+        <li><img src="img/ministerio-igualdad.jpg" alt="Ministerio de Igualdad · Delegación del Gobierno contra la Violencia de Género" loading="lazy" class="logo-wide"></li>
+        <li><img src="img/generalitat.png" alt="Generalitat Valenciana · Conselleria de Servicios Sociales, Igualdad y Vivienda" loading="lazy"></li>
+      </ul>
+    </div>
+    <div class="footer__legal">
+      <p>© 2026 ActivePulse Gestión Deportiva · CIF 48****53E · <a href="mailto:activepulsegest@gmail.com">activepulsegest@gmail.com</a></p>
+      <p>
+        <button type="button" class="linklike" data-modal="m-legal">Aviso legal</button> ·
+        <button type="button" class="linklike" data-modal="m-privacidad">Protección de datos</button> ·
+        <button type="button" class="linklike" data-modal="m-imagen">Uso de imagen</button> ·
+        <button type="button" class="linklike" data-modal="m-responsabilidad">Exención de responsabilidad</button> ·
+        <a href="monitores.html" rel="nofollow">Acceso monitores</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- MODALES LEGALES -->
+<dialog class="modal" id="m-privacidad">
+  <h3>Protección de datos</h3>
+  <p><b>Responsable:</b> ActivePulse Gestión Deportiva, CIF 48****53E. Contacto: activepulsegest@gmail.com.</p>
+  <p><b>Finalidad:</b> gestionar la inscripción y la participación del menor en el Mini Generation Sport Camp (Albatera, diciembre 2026): organización de grupos, control de asistencia y recogida, atención en caso de incidencia o emergencia, comunicaciones con la familia y, en su caso, difusión de imágenes según la autorización otorgada. La encuesta de satisfacción es anónima.</p>
+  <p><b>Legitimación:</b> consentimiento del padre, madre o tutor legal (art. 6.1.a RGPD). Los datos de salud y alergias se tratan con consentimiento explícito (art. 9.2.a RGPD) y únicamente para proteger la salud y seguridad del menor.</p>
+  <p><b>Destinatarios:</b> el equipo de monitores y coordinación del campus. Los datos podrán comunicarse al Ayuntamiento de Albatera, como entidad promotora, en lo necesario para la gestión y justificación de la actividad, y a servicios sanitarios o de emergencia si fuera preciso. El alojamiento web lo presta Netlify Inc. como encargado del tratamiento, con las garantías del Marco de Privacidad de Datos UE-EE. UU. No se ceden datos a terceros con otros fines.</p>
+  <p><b>Conservación:</b> durante la actividad y el tiempo necesario para atender posibles responsabilidades; posteriormente se suprimen. Los datos de salud se eliminan al finalizar la actividad.</p>
+  <p><b>Derechos:</b> acceso, rectificación, supresión, oposición, limitación y portabilidad, y retirada del consentimiento en cualquier momento, escribiendo a activepulsegest@gmail.com. Puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
+  <form method="dialog"><button class="btn btn--blue btn--sm">Cerrar</button></form>
+</dialog>
+
+<dialog class="modal" id="m-imagen">
+  <h3>Autorización de uso de imagen</h3>
+  <p>De acuerdo con la Ley Orgánica 1/1982 de protección del derecho a la propia imagen y la normativa de protección de datos, en la inscripción el padre, madre o tutor legal decide, de forma separada, si autoriza a <b>ActivePulse Gestión Deportiva</b> y/o al <b>Ayuntamiento de Albatera</b> a captar y publicar fotografías y vídeos del menor tomados durante el campus.</p>
+  <p>Las imágenes se usarán únicamente para difundir la actividad en sus webs, redes sociales y materiales informativos, sin fines comerciales ajenos y sin indicar datos personales del menor. Se evitarán imágenes que puedan afectar a su dignidad. La autorización puede retirarse en cualquier momento escribiendo a activepulsegest@gmail.com.</p>
+  <form method="dialog"><button class="btn btn--blue btn--sm">Cerrar</button></form>
+</dialog>
+
+<dialog class="modal" id="m-responsabilidad">
+  <h3>Exención de responsabilidad</h3>
+  <p>El padre, madre o tutor legal declara que el menor está en condiciones de realizar actividad física y que ha comunicado en la inscripción toda la información relevante sobre su salud, alergias, intolerancias, medicación y necesidades.</p>
+  <p>ActivePulse Gestión Deportiva (CIF 48****53E) queda exenta de responsabilidad ante cualquier circunstancia que no haya sido comunicada en la inscripción del alumno o alumna, así como ante los daños derivados del incumplimiento de las normas del campus o de las indicaciones del equipo de monitores, de la pérdida o rotura de objetos personales y de lo que ocurra fuera del horario de la actividad (antes de las 9:00 h y una vez entregado el menor a su familia o persona autorizada).</p>
+  <p>En caso de accidente o indisposición, el equipo prestará la primera atención, avisará a la familia de inmediato y, si fuese necesario, a los servicios de emergencia.</p>
+  <form method="dialog"><button class="btn btn--blue btn--sm">Cerrar</button></form>
+</dialog>
+
+<dialog class="modal" id="m-legal">
+  <h3>Aviso legal</h3>
+  <p>Esta web es propiedad de <b>ActivePulse Gestión Deportiva</b>, CIF 48****53E, correo de contacto activepulsegest@gmail.com. Su finalidad es informar a las familias sobre el Mini Generation Sport Camp de Albatera y gestionar las inscripciones.</p>
+  <p>Los logotipos institucionales pertenecen a sus respectivas entidades y se muestran por su relación con la actividad. Esta web no utiliza cookies de seguimiento ni publicidad; el mapa insertado de Google Maps puede usar sus propias cookies técnicas.</p>
+  <form method="dialog"><button class="btn btn--blue btn--sm">Cerrar</button></form>
+</dialog>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

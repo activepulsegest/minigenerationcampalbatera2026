@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Mini Generation Sport Camp</title>
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  body{background:var(--cielo)}
+  .adm{max-width:1300px;margin:0 auto;padding:24px clamp(14px,3vw,32px) 60px}
+  .adm h1{font:2.4rem/1 var(--display);text-transform:uppercase;color:var(--pista);margin-bottom:1rem}
+  .login{max-width:420px;margin:12vh auto}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:1rem 0 1.4rem}
+  .kpi{background:#fff;border:3px solid var(--noche);border-radius:14px;padding:.8rem 1rem}
+  .kpi b{display:block;font:2.2rem/1 var(--display);color:var(--pista)}
+  .kpi span{font-size:.85rem}
+  .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .tabs button[aria-selected=true]{background:var(--pista);color:#fff}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .bar input[type=search]{font:inherit;padding:.6em .9em;border:2px solid #B7BEEA;border-radius:10px;min-width:240px}
+  .tbl{overflow:auto;background:#fff;border:3px solid var(--noche);border-radius:14px;max-height:70vh}
+  table{border-collapse:collapse;font-size:.82rem;width:100%}
+  th,td{padding:.5em .7em;border-bottom:1px solid #E1E4FA;text-align:left;vertical-align:top;white-space:nowrap}
+  td.wrap{white-space:normal;min-width:220px}
+  th{position:sticky;top:0;background:var(--noche);color:#fff;font-weight:500}
+  tr.alert td{background:#FFF4E5}
+  .tag{display:inline-block;background:var(--naranja);color:#fff;border-radius:6px;padding:0 .4em;margin:1px;font-size:.75rem}
+  .del{background:none;border:0;color:#B4142E;cursor:pointer;font-weight:700}
+  .bar select{font:inherit;padding:.6em .9em;border:2px solid #B7BEEA;border-radius:10px;background:#fff}
+  tr.inc td{background:#FFECEF}
+  .grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:1.4rem}
+</style>
+</head>
+<body>
+<div class="adm">
+  <form id="login" class="form login">
+    <h1>Panel de organización</h1>
+    <label>Contraseña<input type="password" id="pass" required autocomplete="current-password"></label>
+    <p class="form__error" hidden></p>
+    <p style="margin-top:1rem"><button class="btn btn--blue">Entrar</button></p>
+  </form>
+
+  <div id="app" hidden>
+    <div class="bar" style="justify-content:space-between">
+      <h1 style="margin:0">Mini Generation Sport Camp</h1>
+      <div class="bar"><button class="btn btn--sm" id="reload">Actualizar</button><button class="btn btn--sm" id="logout">Salir</button></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="tabs" role="tablist">
+      <button class="btn btn--sm" role="tab" aria-selected="true" data-tab="ins">Inscripciones</button>
+      <button class="btn btn--sm" role="tab" aria-selected="false" data-tab="dia">Diario de monitores</button>
+      <button class="btn btn--sm" role="tab" aria-selected="false" data-tab="enc">Encuestas</button>
+    </div>
+    <section data-panel="ins">
+      <div class="grp" id="grupos"></div>
+      <div class="bar"><input type="search" id="q" placeholder="Buscar por nombre, tutor, alergia…"><button class="btn btn--sm btn--green" id="csv">Descargar Excel (CSV)</button></div>
+      <div class="tbl"><table id="tIns"></table></div>
+    </section>
+    <section data-panel="dia" hidden>
+      <div class="kpis" id="diaKpis"></div>
+      <div class="bar">
+        <select id="fDia"><option value="">Todas las jornadas</option><option value="2026-12-22">22 dic</option><option value="2026-12-23">23 dic</option><option value="2026-12-28">28 dic</option><option value="2026-12-29">29 dic</option><option value="2026-12-30">30 dic</option></select>
+        <select id="fGrp"><option value="">Todos los grupos</option><option>Minis</option><option>Explorers</option><option>Adventurers</option><option>Todos los grupos</option></select>
+        <label style="display:flex;gap:.4rem;align-items:center;font-size:.9rem"><input type="checkbox" id="fInc"> Solo con incidencias</label>
+        <button class="btn btn--sm btn--green" id="csvDia">Descargar diario (CSV)</button>
+      </div>
+      <div class="tbl"><table id="tDia"></table></div>
+    </section>
+    <section data-panel="enc" hidden>
+      <div class="kpis" id="encKpis"></div>
+      <div class="bar"><button class="btn btn--sm btn--green" id="csvEnc">Descargar encuestas (CSV)</button></div>
+      <div class="tbl"><table id="tEnc"></table></div>
+    </section>
+  </div>
+</div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  let KEY = sessionStorage.getItem("mgsc-admin") || "", DATA = null;
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fmtDate = iso => iso ? new Date(iso).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" }) : "";
+  const age = nac => { const b = new Date(nac), s = new Date("2026-12-22"); let a = s.getFullYear() - b.getFullYear(); if (s < new Date(s.getFullYear(), b.getMonth(), b.getDate())) a--; return a; };
+  const grupo = c => /1\.º de Primaria/.test(c) ? "Minis" : /2\.º|3\.º/.test(c) ? "Explorers" : "Adventurers";
+
+  const COLS = [
+    ["#", (r, i) => i + 1], ["Fecha", r => fmtDate(r.fecha_inscripcion)],
+    ["Nombre", r => r.nino_nombre], ["Apellidos", r => r.nino_apellidos], ["Nacimiento", r => r.nino_nacimiento], ["Edad", r => age(r.nino_nacimiento)],
+    ["Curso", r => r.nino_curso], ["Grupo", r => grupo(r.nino_curso)], ["Sexo", r => r.nino_sexo], ["Colegio", r => r.nino_colegio], ["Con amigos", r => r.nino_amigos],
+    ["Alérgenos", r => (r.alergenos || []).join(", ")], ["Otras alergias", r => r.otras_alergias], ["Medicación", r => r.medicacion], ["Salud", r => r.salud_info], ["Info relevante", r => r.info_relevante],
+    ["Tutor", r => `${r.tutor_nombre} ${r.tutor_apellidos}`], ["Relación", r => r.tutor_relacion], ["DNI", r => r.tutor_dni], ["Teléfono", r => r.tutor_telefono], ["Email", r => r.tutor_email],
+    ["Dirección", r => r.tutor_direccion], ["Localidad", r => r.tutor_localidad], ["Emergencia", r => `${r.emergencia_nombre} · ${r.emergencia_telefono}`], ["Autorizados recogida", r => r.autorizados_recogida],
+    ["Imagen ActivePulse", r => r.imagen_activepulse], ["Imagen Ayuntamiento", r => r.imagen_ayuntamiento],
+  ];
+  const WRAP = new Set(["Otras alergias", "Medicación", "Salud", "Info relevante", "Autorizados recogida", "Con amigos"]);
+  const hasAlert = r => (r.alergenos || []).some(a => a !== "Ninguna") || r.otras_alergias || r.medicacion || r.salud_info || r.info_relevante;
+
+  async function api(method = "GET", q = "") {
+    const r = await fetch("/api/admin" + q, { method, headers: { "x-admin-key": KEY }, cache: "no-store" });
+    const b = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(b.error || "Error " + r.status);
+    return b;
+  }
+  async function load() {
+    DATA = await api();
+    $("#login").hidden = true; $("#app").hidden = false;
+    render();
+  }
+  function render() {
+    const ins = DATA.inscripciones, enc = DATA.encuestas;
+    const alerts = ins.filter(hasAlert).length;
+    const imgNo = ins.filter(r => r.imagen_activepulse === "No" || r.imagen_ayuntamiento === "No").length;
+    $("#kpis").innerHTML = [
+      [ins.length + " / " + DATA.total, "plazas ocupadas"], [DATA.total - ins.length, "plazas libres"],
+      [alerts, "con alergias o info de salud"], [imgNo, "sin autorización de imagen (alguna)"], [enc.length, "encuestas recibidas"],
+    ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+    const g = { Minis: 0, Explorers: 0, Adventurers: 0 }; ins.forEach(r => g[grupo(r.nino_curso)]++);
+    $("#grupos").innerHTML = Object.entries(g).map(([k, v]) => `<div class="kpi"><b>${v}</b><span>${k}</span></div>`).join("");
+    drawIns(); drawDia();
+    const avg = k => { const v = enc.map(e => e[k]).filter(Boolean); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) : "–"; };
+    $("#encKpis").innerHTML = [["general", "General"], ["monitores", "Monitores"], ["actividades", "Actividades"], ["organizacion", "Organización"], ["instalaciones", "Instalaciones"]]
+      .map(([k, l]) => `<div class="kpi"><b>${avg(k)}</b><span>${l} (media sobre 5)</span></div>`).join("");
+    const EC = ["Fecha", "General", "Monitores", "Actividades", "Organización", "Instalaciones", "Repetiría", "Día favorito", "Lo mejor", "Mejorar"];
+    const ek = ["fecha", "general", "monitores", "actividades", "organizacion", "instalaciones", "repetiria", "dia_favorito", "lo_mejor", "mejorar"];
+    $("#tEnc").innerHTML = `<tr>${EC.map(c => `<th>${c}</th>`).join("")}</tr>` + enc.map(e => `<tr>${ek.map((k, i) => `<td class="${i > 7 ? "wrap" : ""}">${esc(k === "fecha" ? fmtDate(e[k]) : e[k])}</td>`).join("")}</tr>`).join("");
+  }
+  const DCOLS = [
+    ["Jornada", r => r.fecha ? new Date(r.fecha + "T12:00").toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" }) : ""],
+    ["Grupo", r => r.grupo], ["Monitor/a", r => r.monitor], ["Asistentes", r => r.asistentes], ["Faltas", r => [...(r.faltas || []), r.faltas_otras].filter(Boolean).join(", ")],
+    ["Satisfacción (1-5)", r => r.satisfaccion], ["Actividades", r => (r.actividades || []).join(", ")], ["Detalle actividades", r => r.actividades_detalle],
+    ["Incidencias", r => r.hay_incidencias === "Sí" ? r.incidencias : "No"], ["Observaciones", r => r.observaciones], ["Registrado", r => fmtDate(r.registrado)],
+  ];
+  const DWRAP = new Set(["Faltas", "Actividades", "Detalle actividades", "Incidencias", "Observaciones"]);
+  const diaRows = () => (DATA.diario || []).filter(r => (!$("#fDia").value || r.fecha === $("#fDia").value) && (!$("#fGrp").value || r.grupo === $("#fGrp").value) && (!$("#fInc").checked || r.hay_incidencias === "Sí"));
+  function drawDia() {
+    const all = DATA.diario || [], rows = diaRows();
+    const sat = all.map(r => r.satisfaccion).filter(Boolean);
+    $("#diaKpis").innerHTML = [[all.length, "partes registrados"], [sat.length ? (sat.reduce((a, b) => a + b, 0) / sat.length).toFixed(1) : "–", "satisfacción media (sobre 5)"],
+      [all.reduce((n, r) => n + (r.faltas || []).length, 0), "faltas marcadas"], [all.filter(r => r.hay_incidencias === "Sí").length, "partes con incidencias"]]
+      .map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+    $("#tDia").innerHTML = `<tr>${DCOLS.map(c => `<th>${c[0]}</th>`).join("")}<th></th></tr>` + (rows.length ? rows.map(r =>
+      `<tr class="${r.hay_incidencias === "Sí" ? "inc" : ""}">${DCOLS.map(([n, f]) => `<td class="${DWRAP.has(n) ? "wrap" : ""}">${esc(f(r))}</td>`).join("")}<td><button class="del" data-key="${esc(r.key)}">Eliminar</button></td></tr>`).join("")
+      : `<tr><td colspan="${DCOLS.length + 1}">Todavía no hay partes con estos filtros.</td></tr>`);
+  }
+  function drawIns() {
+    const q = $("#q").value.toLowerCase();
+    const rows = DATA.inscripciones.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+    $("#tIns").innerHTML = `<tr>${COLS.map(c => `<th>${c[0]}</th>`).join("")}<th></th></tr>` + rows.map(r => {
+      const i = DATA.inscripciones.indexOf(r);
+      return `<tr class="${hasAlert(r) ? "alert" : ""}">${COLS.map(([n, f]) => {
+        let v = f(r, i);
+        if (n === "Alérgenos") v = (r.alergenos || []).map(a => a === "Ninguna" ? "Ninguna" : `<span class="tag">${esc(a)}</span>`).join(" ");
+        else v = esc(v);
+        return `<td class="${WRAP.has(n) ? "wrap" : ""}">${v}</td>`;
+      }).join("")}<td><button class="del" data-key="${esc(r.key)}" title="Eliminar inscripción">Eliminar</button></td></tr>`;
+    }).join("");
+  }
+  function csv(rows, cols, name) {
+    const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const out = [cols.map(c => cell(c[0])).join(";"), ...rows.map((r, i) => cols.map(([, f]) => cell(f(r, i))).join(";"))].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + out], { type: "text/csv;charset=utf-8" }));
+    a.download = name; a.click();
+  }
+  $("#login").addEventListener("submit", async e => {
+    e.preventDefault(); KEY = $("#pass").value;
+    try { await load(); sessionStorage.setItem("mgsc-admin", KEY); }
+    catch (x) { const p = $("#login .form__error"); p.textContent = x.message; p.hidden = false; }
+  });
+  $("#reload").onclick = () => load().catch(x => alert(x.message));
+  $("#logout").onclick = () => { sessionStorage.removeItem("mgsc-admin"); location.reload(); };
+  $("#q").oninput = drawIns;
+  ["#fDia", "#fGrp", "#fInc"].forEach(s => $(s).onchange = drawDia);
+  $("#csvDia").onclick = () => csv(diaRows(), DCOLS, "diario-monitores-mini-generation.csv");
+  $("#tDia").addEventListener("click", async e => {
+    const b = e.target.closest(".del"); if (!b || !confirm("¿Eliminar este parte del diario?")) return;
+    try { await api("DELETE", "?key=" + encodeURIComponent(b.dataset.key)); await load(); } catch (x) { alert(x.message); }
+  });
+  $("#csv").onclick = () => csv(DATA.inscripciones, COLS, "inscripciones-mini-generation.csv");
+  $("#csvEnc").onclick = () => csv(DATA.encuestas, [["Fecha", r => fmtDate(r.fecha)], ["General", r => r.general], ["Monitores", r => r.monitores], ["Actividades", r => r.actividades], ["Organización", r => r.organizacion], ["Instalaciones", r => r.instalaciones], ["Repetiría", r => r.repetiria], ["Día favorito", r => r.dia_favorito], ["Lo mejor", r => r.lo_mejor], ["Mejorar", r => r.mejorar]], "encuestas-mini-generation.csv");
+  document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+    document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-selected", x === b));
+    document.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== b.dataset.tab);
+  });
+  $("#tIns").addEventListener("click", async e => {
+    const b = e.target.closest(".del"); if (!b) return;
+    const r = DATA.inscripciones.find(x => x.key === b.dataset.key);
+    if (!confirm(`¿Eliminar la inscripción de ${r.nino_nombre} ${r.nino_apellidos}? Se liberará su plaza.`)) return;
+    try { await api("DELETE", "?key=" + encodeURIComponent(b.dataset.key)); await load(); } catch (x) { alert(x.message); }
+  });
+  if (KEY) load().catch(() => { sessionStorage.removeItem("mgsc-admin"); KEY = ""; });
+})();
+</script>
+</body>
+</html>
