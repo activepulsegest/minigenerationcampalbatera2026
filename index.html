@@ -12,7 +12,7 @@
 <meta property="og:image" content="img/active-pulse.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFC72C' stroke='%23121A6B' stroke-width='4'/%3E%3Cpath d='M32 14l9 7-3 11H26l-3-11z' fill='%23121A6B'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/anton.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
 
@@ -323,7 +323,7 @@
     <div class="signup__head">
       <div>
         <h2 class="h2">Inscripción</h2>
-        <p class="lead">Rellena el formulario en cuatro pasos. Las plazas se asignan por orden de inscripción.</p>
+        <p class="lead">Para niños y niñas de <strong>3 años ya cumplidos a 12 años</strong>. Rellena el formulario en cuatro pasos; las plazas se asignan por orden de inscripción.</p>
       </div>
       <div class="meter" aria-live="polite">
         <div class="meter__nums"><b data-libres>60</b><span>plazas libres de <span data-total>60</span></span></div>
@@ -344,10 +344,11 @@
         <!-- Paso 1 -->
         <fieldset class="step is-active" data-step="1">
           <legend>Datos del participante</legend>
+          <p class="hint">Edad: de 3 años ya cumplidos a 12 años (nacidos entre el 23/12/2013 y el 31/12/2023).</p>
           <div class="grid2">
             <label>Nombre<input name="nino_nombre" required autocomplete="off"></label>
             <label>Apellidos<input name="nino_apellidos" required autocomplete="off"></label>
-            <label>Fecha de nacimiento<input type="date" name="nino_nacimiento" required min="2013-12-23" max="2023-12-31"><small>De 3 años cumplidos (nacidos en 2023 o antes) a 12 años.</small></label>
+            <label>Fecha de nacimiento<input type="date" name="nino_nacimiento" required min="2013-12-23" max="2023-12-31"><small>De 3 años ya cumplidos a 12 años (nacidos en 2023 o antes).</small></label>
             <label>Curso escolar 2026/27
               <select name="nino_curso" required>
                 <option value="">Selecciona…</option>
@@ -607,6 +608,6 @@
   <form method="dialog"><button class="btn btn--blue btn--sm">Cerrar</button></form>
 </dialog>
 
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=3" defer></script>
 </body>
 </html>

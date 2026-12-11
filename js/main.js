@@ -132,7 +132,7 @@
     if (firstBad) {
       let msg = "Revisa los campos marcados en rojo.";
       const n = firstBad.name;
-      if (n === "nino_nacimiento" && firstBad.value) msg = "El campus es para niños y niñas de 3 años ya cumplidos (nacidos en 2023 o antes) a 12 años (nacidos a partir del 23/12/2013).";
+      if (n === "nino_nacimiento" && firstBad.value) msg = "El campus es para niños y niñas de 3 años ya cumplidos a 12 años (nacidos entre el 23/12/2013 y el 31/12/2023).";
       else if (n === "tutor_dni" && firstBad.value) msg = "El DNI o NIE no tiene un formato válido (por ejemplo, 12345678Z o X1234567L).";
       else if (n === "tutor_email" && firstBad.value) msg = "Revisa el correo electrónico.";
       else if (n?.startsWith("acepta_")) msg = "Para completar la inscripción hay que aceptar las condiciones marcadas.";

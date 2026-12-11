@@ -29,7 +29,7 @@ export default async (req) => {
   if (CHECKS.some((k) => d[k] !== true)) return json({ error: "Debes aceptar las condiciones obligatorias" }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.tutor_email)) return json({ error: "El correo electrónico no es válido" }, 400);
   if (d.nino_nacimiento < NAC_MIN || d.nino_nacimiento > NAC_MAX)
-    return json({ error: "El campus es para niños y niñas de 3 años ya cumplidos (nacidos en 2023 o antes) a 12 años (nacidos a partir del 23/12/2013)." }, 400);
+    return json({ error: "El campus es para niños y niñas de 3 años ya cumplidos a 12 años (nacidos entre el 23/12/2013 y el 31/12/2023)." }, 400);
 
   const s = store();
   const keys = await listKeys("insc/");
