@@ -42,4 +42,4 @@ Abre `index.html?demo` (plazas de ejemplo), `?demo=full` (plazas agotadas) o `?d
 
 - La cuenta atrás apunta al 22/12/2026 a las 9:00 h.
 - La encuesta se abre sola el 30/12/2026 a las 13:00 h (hora peninsular).
-- Edad admitida: nacidos entre el 23/12/2013 y el 22/12/2020 (6 años cumplidos a 12 años).
+- Edad admitida: nacidos entre el 23/12/2013 y el 31/12/2023 (3 a 12 años).

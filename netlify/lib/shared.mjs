@@ -29,7 +29,7 @@ export const checkAdmin = (req) => {
 };
 
 export const grupoDe = (curso = "") =>
-  /^1\.º de Primaria/.test(curso) ? "Minis" : /^(2|3)\.º de Primaria/.test(curso) ? "Explorers" : "Adventurers";
+  /^Infantil/.test(curso) ? "Minis" : /^(1|2|3)\.º de Primaria/.test(curso) ? "Explorers" : "Adventurers";
 
 export const checkMonitor = (req) => {
   const k = req.headers.get("x-monitor-key");

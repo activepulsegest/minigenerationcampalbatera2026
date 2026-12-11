@@ -81,7 +81,7 @@
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const fmtDate = iso => iso ? new Date(iso).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" }) : "";
   const age = nac => { const b = new Date(nac), s = new Date("2026-12-22"); let a = s.getFullYear() - b.getFullYear(); if (s < new Date(s.getFullYear(), b.getMonth(), b.getDate())) a--; return a; };
-  const grupo = c => /1\.º de Primaria/.test(c) ? "Minis" : /2\.º|3\.º/.test(c) ? "Explorers" : "Adventurers";
+  const grupo = c => /^Infantil/.test(c) ? "Minis" : /^(1|2|3)\.º de Primaria/.test(c) ? "Explorers" : "Adventurers";
 
   const COLS = [
     ["#", (r, i) => i + 1], ["Fecha", r => fmtDate(r.fecha_inscripcion)],
