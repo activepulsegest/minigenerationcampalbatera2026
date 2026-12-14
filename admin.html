@@ -50,6 +50,7 @@
     <div class="tabs" role="tablist">
       <button class="btn btn--sm" role="tab" aria-selected="true" data-tab="ins">Inscripciones</button>
       <button class="btn btn--sm" role="tab" aria-selected="false" data-tab="dia">Diario de monitores</button>
+      <button class="btn btn--sm" role="tab" aria-selected="false" data-tab="asi">Asistencia</button>
       <button class="btn btn--sm" role="tab" aria-selected="false" data-tab="enc">Encuestas</button>
     </div>
     <section data-panel="ins">
@@ -61,11 +62,19 @@
       <div class="kpis" id="diaKpis"></div>
       <div class="bar">
         <select id="fDia"><option value="">Todas las jornadas</option><option value="2026-12-22">22 dic</option><option value="2026-12-23">23 dic</option><option value="2026-12-28">28 dic</option><option value="2026-12-29">29 dic</option><option value="2026-12-30">30 dic</option></select>
-        <select id="fGrp"><option value="">Todos los grupos</option><option>Minis</option><option>Explorers</option><option>Adventurers</option><option>Todos los grupos</option></select>
+        <select id="fGrp"><option value="">Todos los grupos</option><option>Minis</option><option>Explorers</option><option>Adventurers</option></select>
         <label style="display:flex;gap:.4rem;align-items:center;font-size:.9rem"><input type="checkbox" id="fInc"> Solo con incidencias</label>
         <button class="btn btn--sm btn--green" id="csvDia">Descargar diario (CSV)</button>
       </div>
       <div class="tbl"><table id="tDia"></table></div>
+    </section>
+    <section data-panel="asi" hidden>
+      <div class="bar">
+        <select id="fADia"><option value="">Todas las jornadas</option><option value="2026-12-22">22 dic</option><option value="2026-12-23">23 dic</option><option value="2026-12-28">28 dic</option><option value="2026-12-29">29 dic</option><option value="2026-12-30">30 dic</option></select>
+        <label style="display:flex;gap:.4rem;align-items:center;font-size:.9rem"><input type="checkbox" id="fAFal"> Solo faltas y retrasos</label>
+        <button class="btn btn--sm btn--green" id="csvAsis">Descargar asistencia (CSV)</button>
+      </div>
+      <div class="tbl"><table id="tAsis"></table></div>
     </section>
     <section data-panel="enc" hidden>
       <div class="kpis" id="encKpis"></div>
@@ -116,7 +125,7 @@
     ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
     const g = { Minis: 0, Explorers: 0, Adventurers: 0 }; ins.forEach(r => g[grupo(r.nino_curso)]++);
     $("#grupos").innerHTML = Object.entries(g).map(([k, v]) => `<div class="kpi"><b>${v}</b><span>${k}</span></div>`).join("");
-    drawIns(); drawDia();
+    drawIns(); drawDia(); drawAsis();
     const avg = k => { const v = enc.map(e => e[k]).filter(Boolean); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) : "–"; };
     $("#encKpis").innerHTML = [["general", "General"], ["monitores", "Monitores"], ["actividades", "Actividades"], ["organizacion", "Organización"], ["instalaciones", "Instalaciones"]]
       .map(([k, l]) => `<div class="kpi"><b>${avg(k)}</b><span>${l} (media sobre 5)</span></div>`).join("");
@@ -124,19 +133,34 @@
     const ek = ["fecha", "general", "monitores", "actividades", "organizacion", "instalaciones", "repetiria", "dia_favorito", "lo_mejor", "mejorar"];
     $("#tEnc").innerHTML = `<tr>${EC.map(c => `<th>${c}</th>`).join("")}</tr>` + enc.map(e => `<tr>${ek.map((k, i) => `<td class="${i > 7 ? "wrap" : ""}">${esc(k === "fecha" ? fmtDate(e[k]) : e[k])}</td>`).join("")}</tr>`).join("");
   }
+  const VLAB = { participacion: "Participación", comportamiento: "Comportamiento", horario: "Horario", adecuacion: "Adecuación edad", seguridad: "Seguridad", material: "Instalac./material", equipo: "Coordinación equipo", general: "General" };
   const DCOLS = [
     ["Jornada", r => r.fecha ? new Date(r.fecha + "T12:00").toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" }) : ""],
-    ["Grupo", r => r.grupo], ["Monitor/a", r => r.monitor], ["Asistentes", r => r.asistentes], ["Faltas", r => [...(r.faltas || []), r.faltas_otras].filter(Boolean).join(", ")],
-    ["Satisfacción (1-5)", r => r.satisfaccion], ["Actividades", r => (r.actividades || []).join(", ")], ["Detalle actividades", r => r.actividades_detalle],
-    ["Incidencias", r => r.hay_incidencias === "Sí" ? r.incidencias : "No"], ["Observaciones", r => r.observaciones], ["Registrado", r => fmtDate(r.registrado)],
+    ["Monitor/a", r => r.monitor], ["Grupos", r => (r.grupos || [r.grupo]).filter(Boolean).join(", ")],
+    ["Instalaciones", r => (r.instalaciones || []).join(", ")],
+    ["Material", r => [...(r.material || []), r.material_otro].filter(Boolean).join(", ")],
+    ["Actividades por grupo", r => r.actividades && !Array.isArray(r.actividades) ? Object.entries(r.actividades).filter(([, t]) => t).map(([g, t]) => `${g}: ${t}`).join(" | ") : [(r.actividades || []).join(", "), r.actividades_detalle].filter(Boolean).join(" · ")],
+    ...Object.entries(VLAB).map(([k, l]) => [l, r => r.valoraciones?.[k] ?? (k === "general" ? r.satisfaccion : "") ?? ""]),
+    ["Incidencias", r => r.hay_incidencias === "Sí" ? (Array.isArray(r.incidencias) ? r.incidencias.map(i => `[${i.tipo || "Incidencia"}${i.grupo ? " · " + i.grupo : ""}${i.alumno ? " · " + i.alumno : ""}] ${i.descripcion}${i.medidas ? " → " + i.medidas : ""} (Pedro: ${i.aviso_pedro || "—"}, familia: ${i.aviso_familia || "—"})`).join(" || ") : r.incidencias) : "No"],
+    ["Observaciones", r => r.observaciones], ["Registrado", r => fmtDate(r.registrado)],
   ];
-  const DWRAP = new Set(["Faltas", "Actividades", "Detalle actividades", "Incidencias", "Observaciones"]);
-  const diaRows = () => (DATA.diario || []).filter(r => (!$("#fDia").value || r.fecha === $("#fDia").value) && (!$("#fGrp").value || r.grupo === $("#fGrp").value) && (!$("#fInc").checked || r.hay_incidencias === "Sí"));
+  const ACOLS = [
+    ["Jornada", r => r.fecha], ["Grupo", r => r.grupo], ["Alumno/a", r => r.nombre], ["Estado", r => r.estado], ["Nota", r => r.nota],
+    ["Pasada por", r => r.monitor], ["Hora", r => fmtDate(r.registrado)],
+  ];
+  const asisRows = () => (DATA.asistencia || []).flatMap(a => (a.lista || []).map(x => ({ ...x, fecha: a.fecha, grupo: a.grupo, monitor: a.monitor, registrado: a.registrado })))
+    .filter(r => (!$("#fADia").value || r.fecha === $("#fADia").value) && (!$("#fAFal").checked || r.estado !== "presente"));
+  function drawAsis() {
+    const rows = asisRows();
+    $("#tAsis").innerHTML = `<tr>${ACOLS.map(c => `<th>${c[0]}</th>`).join("")}</tr>` + (rows.length ? rows.map(r => `<tr class="${r.estado === "falta" ? "inc" : r.estado === "retraso" ? "alert" : ""}">${ACOLS.map(([, f]) => `<td>${esc(f(r))}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${ACOLS.length}">Todavía no hay listas guardadas con estos filtros.</td></tr>`);
+  }
+  const DWRAP = new Set(["Material", "Actividades por grupo", "Incidencias", "Observaciones"]);
+  const diaRows = () => (DATA.diario || []).filter(r => (!$("#fDia").value || r.fecha === $("#fDia").value) && (!$("#fGrp").value || (r.grupos || [r.grupo]).includes($("#fGrp").value)) && (!$("#fInc").checked || r.hay_incidencias === "Sí"));
   function drawDia() {
     const all = DATA.diario || [], rows = diaRows();
-    const sat = all.map(r => r.satisfaccion).filter(Boolean);
+    const sat = all.map(r => r.valoraciones?.general ?? r.satisfaccion).filter(Boolean);
     $("#diaKpis").innerHTML = [[all.length, "partes registrados"], [sat.length ? (sat.reduce((a, b) => a + b, 0) / sat.length).toFixed(1) : "–", "satisfacción media (sobre 5)"],
-      [all.reduce((n, r) => n + (r.faltas || []).length, 0), "faltas marcadas"], [all.filter(r => r.hay_incidencias === "Sí").length, "partes con incidencias"]]
+      [(DATA.asistencia || []).reduce((n, a) => n + (a.lista || []).filter(x => x.estado === "falta").length, 0), "faltas en listas"], [all.filter(r => r.hay_incidencias === "Sí").length, "partes con incidencias"]]
       .map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
     $("#tDia").innerHTML = `<tr>${DCOLS.map(c => `<th>${c[0]}</th>`).join("")}<th></th></tr>` + (rows.length ? rows.map(r =>
       `<tr class="${r.hay_incidencias === "Sí" ? "inc" : ""}">${DCOLS.map(([n, f]) => `<td class="${DWRAP.has(n) ? "wrap" : ""}">${esc(f(r))}</td>`).join("")}<td><button class="del" data-key="${esc(r.key)}">Eliminar</button></td></tr>`).join("")
@@ -171,6 +195,8 @@
   $("#logout").onclick = () => { sessionStorage.removeItem("mgsc-admin"); location.reload(); };
   $("#q").oninput = drawIns;
   ["#fDia", "#fGrp", "#fInc"].forEach(s => $(s).onchange = drawDia);
+  ["#fADia", "#fAFal"].forEach(s => $(s).onchange = drawAsis);
+  $("#csvAsis").onclick = () => csv(asisRows(), ACOLS, "asistencia-mini-generation.csv");
   $("#csvDia").onclick = () => csv(diaRows(), DCOLS, "diario-monitores-mini-generation.csv");
   $("#tDia").addEventListener("click", async e => {
     const b = e.target.closest(".del"); if (!b || !confirm("¿Eliminar este parte del diario?")) return;

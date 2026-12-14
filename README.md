@@ -12,7 +12,7 @@ así que la web **no funciona con "arrastrar y soltar"**: hay que publicarla des
 2. En Netlify: *Add new site → Import an existing project →* elige el repositorio. No hace falta tocar la configuración de build (ya está en `netlify.toml`).
 3. En *Site configuration → Environment variables* crea:
    - `ADMIN_PASSWORD` → la contraseña del panel de organización (obligatoria).
-   - `MONITOR_PASSWORD` → la contraseña que daréis a los monitores para el diario (obligatoria).
+   - `MONITOR_PEDRO`, `MONITOR_FELIX`, `MONITOR_ALEJANDRO`, `MONITOR_MARIO` → contraseñas del área de monitores.
    - `MAX_PLAZAS` → opcional, por defecto 60.
    - `SURVEY_FORCE_OPEN` → opcional, ponlo a `true` solo para probar la encuesta antes del 30/12.
 4. Vuelve a desplegar (*Deploys → Trigger deploy*) para que lea las variables.
@@ -22,12 +22,27 @@ así que la web **no funciona con "arrastrar y soltar"**: hay que publicarla des
 `https://TU-WEB.netlify.app/admin.html` → inscritos con alergias resaltadas, reparto por grupos (Minis, Explorers, Adventurers),
 autorizaciones de imagen, encuestas con medias, descarga a Excel (CSV) y opción de eliminar una inscripción (libera la plaza).
 
-## Diario de monitores
+## Área de monitores (`/monitores.html`)
 
-`https://TU-WEB.netlify.app/monitores.html` (también enlazado en el pie de la web como "Acceso monitores").
-Cada día el monitor o monitora indica su nombre, jornada y grupo, pasa lista tocando a quien falte (la lista sale de las inscripciones),
-valora la sesión, marca las actividades realizadas e indica si hubo incidencias. Todo aparece en la pestaña "Diario de monitores" del panel,
-con filtros por jornada, grupo e incidencias y descarga a Excel.
+Acceso con usuario y contraseña individual. Crea estas variables en Netlify (Site configuration → Environment variables):
+
+| Usuario | Persona | Variable con su contraseña |
+|---|---|---|
+| pedro | Pedro · Coordinador | `MONITOR_PEDRO` |
+| felix | Félix · Deportes colectivos | `MONITOR_FELIX` |
+| alejandro | Alejandro · Deportes alternativos | `MONITOR_ALEJANDRO` |
+| mario | Mario Leal · Deportes individuales | `MONITOR_MARIO` |
+
+Secciones: Horario (mi horario, por grupo y rotación), Lista (asistencia con checklist por día y grupo),
+Diario de campo, Contactos (teléfonos, alergias, salud, autorizados y permisos de imagen), Normas internas
+(con el PDF de autorización de salida) y Resumen (solo Pedro: asistencia, diarios e incidencias del día).
+
+**Listas y contactos:** por defecto salen de las inscripciones de la web. Si se quieren cargar listados
+definitivos, se rellenan en `netlify/lib/listas.mjs` (no es público) y se usan en su lugar.
+
+**Horario y rotaciones:** se cambian al principio de `js/monitores.js` (GRUPOS, BLOQUES, ROTACION, HORARIO).
+
+Todo lo registrado (listas, diarios e incidencias) aparece en `/admin.html` con descarga a Excel.
 
 ## Foto del pabellón
 
