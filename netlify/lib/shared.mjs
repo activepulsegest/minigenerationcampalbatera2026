@@ -31,8 +31,22 @@ export const checkAdmin = (req) => {
 export const grupoDe = (curso = "") =>
   /^Infantil/.test(curso) ? "Minis" : /^(1|2|3)\.º de Primaria/.test(curso) ? "Explorers" : "Adventurers";
 
-export const checkMonitor = (req) => {
-  const k = req.headers.get("x-monitor-key");
-  const m = process.env.MONITOR_PASSWORD, a = process.env.ADMIN_PASSWORD;
-  return Boolean(k) && ((m && k === m) || (a && k === a));
+// Equipo del campus. Cada contraseña se crea en Netlify como variable de entorno.
+export const EQUIPO = {
+  pedro:     { nombre: "Pedro",      rol: "Coordinador",            bloque: "coordinacion", coord: true, env: "MONITOR_PEDRO" },
+  felix:     { nombre: "Félix",      rol: "Deportes colectivos",    bloque: "colectivos",   env: "MONITOR_FELIX" },
+  alejandro: { nombre: "Alejandro",  rol: "Deportes alternativos",  bloque: "alternativos", env: "MONITOR_ALEJANDRO" },
+  mario:     { nombre: "Mario Leal", rol: "Deportes individuales",  bloque: "individuales", env: "MONITOR_MARIO" },
+};
+
+/** Devuelve el usuario del equipo si usuario y contraseña son correctos; si no, null. */
+export const authMonitor = (req) => {
+  const u = (req.headers.get("x-user") || "").trim().toLowerCase();
+  const p = req.headers.get("x-pass") || "";
+  const m = EQUIPO[u];
+  if (!m) return null;
+  const pass = process.env[m.env];
+  if (!pass || p !== pass) return null;
+  const { env, ...pub } = m;
+  return { usuario: u, ...pub };
 };
